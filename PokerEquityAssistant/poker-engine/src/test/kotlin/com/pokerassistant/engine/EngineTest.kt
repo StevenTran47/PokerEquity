@@ -33,7 +33,7 @@ class HandRangeTest {
     @Test fun counts() {
         assertEquals(6, count("AA")); assertEquals(4, count("AKs")); assertEquals(12, count("AKo"))
         assertEquals(16, count("AK")); assertEquals(18, count("QQ+")); assertEquals(24, count("22-55"))
-        assertEquals(12, count("ATs+")); assertEquals(16, count("A2s-A5s")); assertEquals(1, count("AhKd"))
+        assertEquals(16, count("ATs+")); assertEquals(16, count("A2s-A5s")); assertEquals(1, count("AhKd"))
         assertEquals(1326, count("random"))
     }
     @Test fun deadCardsRemoved() {
