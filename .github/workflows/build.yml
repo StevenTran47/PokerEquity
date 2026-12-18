@@ -5,6 +5,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PokerEquityAssistant
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -14,9 +17,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
-      - name: Test
-        working-directory: PokerEquityAssistant
+      - name: Test engine
         run: gradle :poker-engine:test --console=plain
-      - name: Demo
-        working-directory: PokerEquityAssistant
-        run: gradle :poker-engine:run --console=plain
+      - name: Build APK
+        run: gradle :app:assembleDebug --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PokerEquity-apk
+          path: PokerEquityAssistant/app/build/outputs/apk/debug/app-debug.apk
