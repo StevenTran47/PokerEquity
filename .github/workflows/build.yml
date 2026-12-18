@@ -15,6 +15,8 @@ jobs:
         with:
           gradle-version: 8.10.2
       - name: Test
+        working-directory: PokerEquityAssistant
         run: gradle :poker-engine:test --console=plain
       - name: Demo
+        working-directory: PokerEquityAssistant
         run: gradle :poker-engine:run --console=plain
