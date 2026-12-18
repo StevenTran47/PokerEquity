@@ -13,7 +13,8 @@ PokerEquityAssistant/
       ├─ ImprovementCalculator.kt xác suất cải thiện ở Turn/River (liệt kê chính xác)
       ├─ Pipeline.kt              GameState, AnalysisPipeline, ScenarioSimulator (dữ liệu giả)
       └─ Demo.kt                  chạy thử
-   Các giai đoạn sau sẽ thêm:  :vision (OpenCV), :app (MediaProjection + overlay + UI)
+   └─ app/                          ← GIAI ĐOẠN 2: app Android (Compose): chọn bài, đối thủ, range, kết quả
+   Giai đoạn sau: module :vision (OpenCV, MediaProjection, overlay)
 ```
 
 ## Chạy thử & test (cần JDK 17 + Gradle)
